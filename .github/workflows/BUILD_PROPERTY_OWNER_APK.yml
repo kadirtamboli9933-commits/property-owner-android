@@ -24,7 +24,7 @@ jobs:
           p = Path('source/PROPERTY_OWNER_ANDROID_PROJECT/app/build.gradle')
           s = p.read_text()
           s = s.replace('JavaVersion.VERSION_1_8', 'JavaVersion.VERSION_17')
-          s = s.replace('jvmTarget = \'1.8\'', 'jvmTarget = \'17\'')
+          s = s.replace("jvmTarget = '1.8'", "jvmTarget = '17'")
           p.write_text(s)
           PY
 
@@ -36,6 +36,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"

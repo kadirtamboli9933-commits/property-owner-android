@@ -19,6 +19,14 @@ jobs:
           mkdir source
           unzip -q PROPERTY_OWNER_ANDROID_PROJECT.zip -d source
           test -f source/PROPERTY_OWNER_ANDROID_PROJECT/app/build.gradle
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('source/PROPERTY_OWNER_ANDROID_PROJECT/app/build.gradle')
+          s = p.read_text()
+          s = s.replace('JavaVersion.VERSION_1_8', 'JavaVersion.VERSION_17')
+          s = s.replace('jvmTarget = \'1.8\'', 'jvmTarget = \'17\'')
+          p.write_text(s)
+          PY
 
       - name: Set up Java
         uses: actions/setup-java@v4

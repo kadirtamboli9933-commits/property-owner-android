@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'PROPERTY_OWNER_ANDROID_PROJECT.zip'
+      - 'PROPERTY_OWNER_ANDROID_PROJECT_BRANDED_V2(3).zip'
       - '.github/workflows/BUILD_PROPERTY_OWNER_APK.yml'
 
 jobs:
@@ -17,7 +17,7 @@ jobs:
       - name: Extract Android project ZIP
         run: |
           mkdir source
-          unzip -q PROPERTY_OWNER_ANDROID_PROJECT.zip -d source
+          unzip -q 'PROPERTY_OWNER_ANDROID_PROJECT_BRANDED_V2(3).zip' -d source
           test -f source/PROPERTY_OWNER_ANDROID_PROJECT/app/build.gradle
           python3 - <<'PY'
           from pathlib import Path
